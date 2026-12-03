@@ -138,7 +138,7 @@ h2{
   position:relative;
   overflow:hidden;
   border-radius:10px;
-  background:#080808;
+  background:transparent;
 }
 
 .video-frame.is-loading::after{
@@ -157,14 +157,6 @@ h2{
   z-index:2;
 }
 
-.video-frame.is-loading::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:#080808;
-  pointer-events:none;
-}
-
 @keyframes videoSpin{
   to{transform:rotate(360deg)}
 }
@@ -174,7 +166,6 @@ h2{
   z-index:1;
 }
 
-.video-frame:not(.is-loading)::before,
 .video-frame:not(.is-loading)::after{
   display:none;
 }
