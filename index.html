@@ -76,13 +76,13 @@ main{
 h1{
   font-style:italic;
   font-size:clamp(3.5rem,9vw,7.6rem);
-  line-height:.9;
+  line-height:.68;
   letter-spacing:-.075em;
   font-weight:400;
   margin:0;
 }
 
-h1 span{color:#777}
+h1 span{color:#777;display:block}
 
 .hero-bottom{
   display:flex;
@@ -219,6 +219,7 @@ h2{
   border-radius:10px;
   transform:translateZ(0);
   backface-visibility:hidden;
+  pointer-events:none;
 }
 
 .video.reel video{aspect-ratio:9/16}
@@ -450,7 +451,7 @@ footer{
 
       <div class="video reel">
         <div class="video-frame is-loading">
-          <video autoplay muted loop playsinline preload="auto">
+          <video autoplay muted="muted" loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate">
             <source src="./showcase_edits/video1.mp4" type="video/mp4">
           </video>
         </div>
@@ -460,7 +461,7 @@ footer{
 
       <div class="video reel">
         <div class="video-frame is-loading">
-          <video autoplay muted loop playsinline preload="auto">
+          <video autoplay muted="muted" loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate">
             <source src="./showcase_edits/video2.mp4" type="video/mp4">
           </video>
         </div>
@@ -470,7 +471,7 @@ footer{
 
       <div class="video reel">
         <div class="video-frame is-loading">
-          <video autoplay muted loop playsinline preload="auto">
+          <video autoplay muted="muted" loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate">
             <source src="./showcase_edits/video3.mp4" type="video/mp4">
           </video>
         </div>
@@ -480,7 +481,7 @@ footer{
 
       <div class="video reel">
         <div class="video-frame is-loading">
-          <video autoplay muted loop playsinline preload="auto">
+          <video autoplay muted="muted" loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate">
             <source src="./showcase_edits/video4.mp4" type="video/mp4">
           </video>
         </div>
@@ -501,7 +502,7 @@ footer{
 
         <div class="video-frame is-loading">
 
-          <video autoplay muted loop playsinline preload="auto">
+          <video autoplay muted="muted" loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate">
             <source src="./showcase_edits/film1.mp4" type="video/mp4">
           </video>
 
@@ -597,7 +598,6 @@ footer{
     </div>
 
     <div class="software" aria-label="Editing and post-production tools">
-
       <span>
         <svg viewBox="0 0 32 32" role="img" aria-label="Adobe Premiere Pro">
           <rect x="2" y="2" width="28" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
@@ -623,7 +623,6 @@ footer{
         </svg>
         CapCut PC
       </span>
-
     </div>
 
   </section>
@@ -702,7 +701,6 @@ footer{
       );
     });
 
-    // Detect a video that stops advancing even if the browser does not fire "waiting".
     let previousTime = 0;
     let lastProgress = performance.now();
 
@@ -733,20 +731,37 @@ footer{
     video.addEventListener("error", () => clearInterval(stallCheck), { once:true });
   });
 
-  // Start every video together as soon as the page is ready.
-  async function startAllVideos() {
-    const startPromises = videos.map(async video => {
-      try {
-        if (video.readyState === 0) video.load();
-        await video.play();
-      } catch (error) {
-        setLoading(video, false);
-        console.warn("Autoplay was blocked for this video:", video.currentSrc, error);
-      }
-    });
+  async function playVideo(video) {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute("muted", "muted");
+    video.setAttribute("autoplay", "autoplay");
+    video.setAttribute("playsinline", "playsinline");
+    video.setAttribute("webkit-playsinline", "webkit-playsinline");
 
-    await Promise.allSettled(startPromises);
+    try {
+      const result = video.play();
+      if (result && typeof result.then === "function") await result;
+    } catch (error) {
+      console.warn("Autoplay attempt failed; will retry when ready:", error);
+    }
   }
+
+  function startAllVideos() {
+    videos.forEach(video => {
+      if (video.readyState === 0) video.load();
+      playVideo(video);
+    });
+  }
+
+  videos.forEach(video => {
+    video.addEventListener("loadeddata", () => {
+      if (video.paused) playVideo(video);
+    });
+    video.addEventListener("canplay", () => {
+      if (video.paused) playVideo(video);
+    });
+  });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", startAllVideos, { once:true });
@@ -754,7 +769,8 @@ footer{
     startAllVideos();
   }
 
-  // Film sound control only. All videos start muted.
+  window.addEventListener("load", startAllVideos, { once:true });
+
   document.querySelectorAll(".film .sound-toggle").forEach(button => {
     button.addEventListener("click", event => {
       event.stopPropagation();
@@ -769,16 +785,11 @@ footer{
     });
   });
 
-  // Pause playback while the visitor has another tab open.
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       videos.forEach(video => video.pause());
     } else {
-      videos.forEach(video => {
-        video.play().catch(error => {
-          console.warn("Could not resume video:", error);
-        });
-      });
+      videos.forEach(video => playVideo(video));
     }
   });
 })();
