@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -438,8 +437,8 @@ footer{
 
       <div class="video reel">
         <div class="video-frame is-loading">
-          <video muted loop playsinline preload="none">
-            <source src="showcase_edits/video1.mp4" type="video/mp4">
+          <video muted loop playsinline preload="metadata">
+            <source src="./showcase_edits/video1.mp4" type="video/mp4">
           </video>
         </div>
         <h3>Project 01</h3>
@@ -448,8 +447,8 @@ footer{
 
       <div class="video reel">
         <div class="video-frame is-loading">
-          <video muted loop playsinline preload="none">
-            <source src="showcase_edits/video2.mp4" type="video/mp4">
+          <video muted loop playsinline preload="metadata">
+            <source src="./showcase_edits/video2.mp4" type="video/mp4">
           </video>
         </div>
         <h3>Project 02</h3>
@@ -458,8 +457,8 @@ footer{
 
       <div class="video reel">
         <div class="video-frame is-loading">
-          <video muted loop playsinline preload="none">
-            <source src="showcase_edits/video3.mp4" type="video/mp4">
+          <video muted loop playsinline preload="metadata">
+            <source src="./showcase_edits/video3.mp4" type="video/mp4">
           </video>
         </div>
         <h3>Project 03</h3>
@@ -468,8 +467,8 @@ footer{
 
       <div class="video reel">
         <div class="video-frame is-loading">
-          <video muted loop playsinline preload="none">
-            <source src="showcase_edits/video4.mp4" type="video/mp4">
+          <video muted loop playsinline preload="metadata">
+            <source src="./showcase_edits/video4.mp4" type="video/mp4">
           </video>
         </div>
         <h3>Project 04</h3>
@@ -489,8 +488,8 @@ footer{
 
         <div class="video-frame is-loading">
 
-          <video muted loop playsinline preload="none">
-            <source src="showcase_edits/film1.mp4" type="video/mp4">
+          <video muted loop playsinline preload="metadata">
+            <source src="./showcase_edits/film1.mp4" type="video/mp4">
           </video>
 
           <button class="sound-toggle"
@@ -621,35 +620,23 @@ footer{
 
 <script>
 (() => {
-  const videos = Array.from(document.querySelectorAll(".video video"));
-  const frames = Array.from(document.querySelectorAll(".video-frame"));
-  const visibility = new Map();
-
+  const videos = [...document.querySelectorAll(".video video")];
+  const frames = [...document.querySelectorAll(".video-frame")];
   const year = document.getElementById("year");
+
   if (year) year.textContent = new Date().getFullYear();
 
-  // Film sound control only. Reel videos remain muted.
-  document.querySelectorAll(".film .sound-toggle").forEach((button) => {
-    button.addEventListener("click", (event) => {
-      event.stopPropagation();
-      const video = button.closest(".video-frame").querySelector("video");
-      video.muted = !video.muted;
-
-      button.setAttribute(
-        "aria-label",
-        video.muted ? "Unmute video" : "Mute video"
-      );
-      button.setAttribute("aria-pressed", String(!video.muted));
-      button.querySelector(".sound-wave").style.display =
-        video.muted ? "none" : "block";
-      button.querySelector(".sound-mute").style.display =
-        video.muted ? "block" : "none";
-    });
-  });
+  let activeVideo = null;
 
   function setLoading(video, loading) {
     const frame = video.closest(".video-frame");
     if (frame) frame.classList.toggle("is-loading", loading);
+  }
+
+  function loadVideo(video) {
+    if (video.dataset.loaded === "true") return;
+    video.dataset.loaded = "true";
+    video.load();
   }
 
   videos.forEach((video) => {
@@ -659,33 +646,17 @@ footer{
     video.addEventListener("loadstart", () => setLoading(video, true));
     video.addEventListener("waiting", () => setLoading(video, true));
     video.addEventListener("stalled", () => setLoading(video, true));
-    video.addEventListener("seeking", () => setLoading(video, true));
     video.addEventListener("canplay", () => setLoading(video, false));
     video.addEventListener("playing", () => setLoading(video, false));
-    video.addEventListener("seeked", () => setLoading(video, false));
-
     video.addEventListener("error", () => {
       setLoading(video, false);
-      console.error(
-        "Could not load video:",
-        video.currentSrc || video.querySelector("source")?.src,
-        "Check the file path, filename, and MP4 encoding."
-      );
+      console.error("Video failed to load:", video.currentSrc || video.querySelector("source")?.src);
     });
   });
-
-  function loadVideo(video) {
-    if (video.dataset.initialized === "true") return;
-    video.dataset.initialized = "true";
-    video.load();
-  }
-
-  let activeVideo = null;
 
   async function playVideo(video) {
     if (!video) return;
 
-    // Keep just one video decoding/playing at a time.
     videos.forEach((other) => {
       if (other !== video) other.pause();
     });
@@ -696,18 +667,11 @@ footer{
     try {
       await video.play();
     } catch (error) {
+      console.warn("Video playback was blocked:", error);
       setLoading(video, false);
-      console.warn("Playback was blocked or the video could not play:", error);
     }
   }
 
-  function pauseAllExcept(video) {
-    videos.forEach((item) => {
-      if (item !== video) item.pause();
-    });
-  }
-
-  // Tapping a video always attempts playback.
   frames.forEach((frame) => {
     frame.addEventListener("click", (event) => {
       if (event.target.closest(".sound-toggle")) return;
@@ -724,22 +688,36 @@ footer{
     });
   });
 
+  document.querySelectorAll(".film .sound-toggle").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+
+      const video = button.closest(".video-frame").querySelector("video");
+      video.muted = !video.muted;
+
+      button.setAttribute("aria-label", video.muted ? "Unmute video" : "Mute video");
+      button.setAttribute("aria-pressed", String(!video.muted));
+      button.querySelector(".sound-wave").style.display = video.muted ? "none" : "block";
+      button.querySelector(".sound-mute").style.display = video.muted ? "block" : "none";
+    });
+  });
+
   if ("IntersectionObserver" in window) {
+    const visibility = new Map(videos.map((video) => [video, 0]));
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        visibility.set(entry.target, entry.isIntersecting
-          ? entry.intersectionRatio
-          : 0
-        );
+        const video = entry.target;
+        visibility.set(video, entry.isIntersecting ? entry.intersectionRatio : 0);
+
+        if (entry.isIntersecting) loadVideo(video);
       });
 
-      // Select the most visible video.
       let bestVideo = null;
       let bestRatio = 0;
 
-      videos.forEach((video) => {
-        const ratio = visibility.get(video) || 0;
-        if (ratio >= 0.25 && ratio > bestRatio) {
+      visibility.forEach((ratio, video) => {
+        if (ratio >= 0.4 && ratio > bestRatio) {
           bestVideo = video;
           bestRatio = ratio;
         }
@@ -748,23 +726,22 @@ footer{
       if (bestVideo) {
         if (activeVideo !== bestVideo || bestVideo.paused) {
           playVideo(bestVideo);
-        } else {
-          pauseAllExcept(bestVideo);
         }
-      } else {
-        videos.forEach((video) => video.pause());
+      } else if (activeVideo) {
+        activeVideo.pause();
         activeVideo = null;
       }
     }, {
       root: null,
-      rootMargin: "0px",
-      threshold: [0, 0.25, 0.5, 0.75, 1]
+      rootMargin: "250px 0px",
+      threshold: [0, 0.4, 0.6, 0.8, 1]
     });
 
     videos.forEach((video) => observer.observe(video));
+  } else {
+    videos.forEach(loadVideo);
   }
 
-  // Pause videos when the visitor changes tabs or minimizes the browser.
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       videos.forEach((video) => video.pause());
@@ -776,4 +753,3 @@ footer{
 
 </body>
 </html>
-```
