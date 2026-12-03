@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#000000">
 <meta name="description" content="Fariz Muhammed — Video editor, filmmaker and sound designer based in Kannur, Kerala.">
 <title>Fariz Muhammed — Video Editor &amp; Filmmaker</title>
+
 <style>
 :root{
   color-scheme:dark;
@@ -15,139 +16,407 @@
   --line:#242424;
   --max:1080px;
 }
+
 *{box-sizing:border-box}
+
 html{scroll-behavior:smooth;scroll-padding-top:24px}
+
 body{
-  margin:0;background:var(--bg);color:var(--fg);
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
   font-family:Arial,Helvetica,sans-serif;
-  line-height:1.6;-webkit-font-smoothing:antialiased;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
 }
+
 a{color:inherit;text-underline-offset:4px}
 a:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
-main{max-width:var(--max);margin:0 auto;padding:30px 28px 60px}
-.topbar{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:5px 0 20px;border-bottom:1px solid var(--line);
-  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+
+main{
+  max-width:var(--max);
+  margin:0 auto;
+  padding:30px 28px 60px;
 }
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:5px 0 20px;
+  border-bottom:1px solid var(--line);
+  font-size:.72rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
 .mark{font-weight:700;letter-spacing:.16em}
+
 .topbar nav{display:flex;gap:24px}
 .topbar nav a{text-decoration:none;color:var(--muted)}
 .topbar nav a:hover{color:var(--fg)}
+
 .hero{
-  min-height:420px;padding:92px 0 68px;
-  display:flex;flex-direction:column;justify-content:center;
+  min-height:420px;
+  padding:92px 0 68px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
   border-bottom:1px solid var(--line);
 }
+
 .eyebrow{
-  color:var(--muted);font-size:.7rem;letter-spacing:.18em;
-  text-transform:uppercase;margin:0 0 22px;
+  color:var(--muted);
+  font-size:.7rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  margin:0 0 22px;
 }
+
 h1{
-  font-size:clamp(3.5rem,9vw,7.6rem);line-height:.9;
-  letter-spacing:-.075em;font-weight:700;margin:0;
+  font-size:clamp(3.5rem,9vw,7.6rem);
+  line-height:.9;
+  letter-spacing:-.075em;
+  font-weight:700;
+  margin:0;
 }
+
 h1 span{color:#777}
+
 .hero-bottom{
-  display:flex;justify-content:space-between;align-items:flex-end;
-  gap:30px;margin-top:32px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:30px;
+  margin-top:32px;
 }
-.intro{max-width:530px;color:#c5c5c5;font-size:1rem;margin:0}
-.location{font-size:.74rem;color:var(--muted);white-space:nowrap}
+
+.intro{
+  max-width:530px;
+  color:#c5c5c5;
+  font-size:1rem;
+  margin:0;
+}
+
+.location{
+  font-size:.74rem;
+  color:var(--muted);
+  white-space:nowrap;
+}
+
 .section-head{
-  display:flex;justify-content:space-between;align-items:baseline;
-  gap:20px;margin:72px 0 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:20px;
+  margin:72px 0 24px;
 }
+
 h2{
-  font-size:.95rem;letter-spacing:.13em;text-transform:uppercase;
-  margin:0;font-weight:600;
+  font-size:.95rem;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  margin:0;
+  font-weight:600;
 }
-.section-note{font-size:.74rem;color:var(--muted)}
+
+.section-note{
+  font-size:.74rem;
+  color:var(--muted);
+}
+
 .grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:22px;
 }
+
 .video{min-width:0}
-.video-frame{position:relative}
-.sound-toggle{
-  position:absolute;right:8px;bottom:8px;z-index:2;
-  width:27px;height:27px;padding:0;border:0;
-  border-radius:50%;background:rgba(0,0,0,.62);color:#fff;
-  display:grid;place-items:center;cursor:pointer;
-  backdrop-filter:blur(5px);opacity:.92;
+
+/* VIDEO FRAME AND LOADING ANIMATION */
+
+.video-frame{
+  position:relative;
+  overflow:hidden;
+  border-radius:10px;
+  background:#080808;
 }
+
+.video-frame.is-loading::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:22px;
+  height:22px;
+  margin:-11px 0 0 -11px;
+  border:2px solid rgba(255,255,255,.18);
+  border-top-color:#f4f4f1;
+  border-radius:50%;
+  animation:videoSpin .7s linear infinite;
+  pointer-events:none;
+  z-index:2;
+}
+
+.video-frame.is-loading::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#080808;
+  pointer-events:none;
+}
+
+@keyframes videoSpin{
+  to{transform:rotate(360deg)}
+}
+
+.video-frame video{
+  position:relative;
+  z-index:1;
+}
+
+.video-frame:not(.is-loading)::before,
+.video-frame:not(.is-loading)::after{
+  display:none;
+}
+
+/* FILM SOUND BUTTON */
+
+.sound-toggle{
+  position:absolute;
+  right:8px;
+  bottom:8px;
+  z-index:2;
+  width:27px;
+  height:27px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:rgba(0,0,0,.62);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  backdrop-filter:blur(5px);
+  opacity:.92;
+}
+
 .sound-toggle:hover{background:rgba(0,0,0,.82)}
+
 .sound-wave{display:none}
 .sound-mute{display:block}
-.sound-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.video video,.video iframe,.video .ph{
-  width:100%;display:block;border:1px solid var(--line);
-  background:#080808;object-fit:cover;border-radius:10px;
+
+.sound-toggle:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:3px;
 }
+
+/* VIDEO STYLING */
+
+.video video,
+.video iframe,
+.video .ph{
+  width:100%;
+  display:block;
+  border:1px solid var(--line);
+  background:#080808;
+  object-fit:cover;
+  border-radius:10px;
+}
+
 .video.reel video{aspect-ratio:9/16}
 .video.film video{aspect-ratio:16/9}
-.video h3{font-size:.86rem;margin:11px 0 1px;font-weight:500}
-.video p{font-size:.76rem;color:var(--muted);margin:0}
-.film-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+
+.video h3{
+  font-size:.86rem;
+  margin:11px 0 1px;
+  font-weight:500;
+}
+
+.video p{
+  font-size:.76rem;
+  color:var(--muted);
+  margin:0;
+}
+
+.film-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:26px;
+}
+
+/* ABOUT SECTION */
+
 .info-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:60px;
-  padding:28px 0 0;border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  padding:28px 0 0;
+  border-top:1px solid var(--line);
 }
-.copy{max-width:560px;color:#c5c5c5;font-size:.96rem;margin:0}
+
+.copy{
+  max-width:560px;
+  color:#c5c5c5;
+  font-size:.96rem;
+  margin:0;
+}
+
 .copy + .copy{margin-top:14px}
-.details{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
-.detail{border-top:1px solid var(--line);padding-top:11px}
+
+.details{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px 28px;
+}
+
+.detail{
+  border-top:1px solid var(--line);
+  padding-top:11px;
+}
+
 .detail h3{
-  font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;
-  color:var(--muted);font-weight:500;margin:0 0 9px;
+  font-size:.68rem;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--muted);
+  font-weight:500;
+  margin:0 0 9px;
 }
-.detail p{font-size:.85rem;margin:0;color:#e2e2e2}
-.software{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px}
-.software span{font-size:.82rem;color:#d0d0d0}
+
+.detail p{
+  font-size:.85rem;
+  margin:0;
+  color:#e2e2e2;
+}
+
+.software{
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+  margin-top:14px;
+}
+
+.software span{
+  font-size:.82rem;
+  color:#d0d0d0;
+}
+
+/* CONTACT */
+
 .contact{
-  margin-top:82px;padding:26px 0 0;border-top:1px solid var(--line);
-  display:flex;justify-content:space-between;gap:30px;align-items:flex-end;
+  margin-top:82px;
+  padding:26px 0 0;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:30px;
+  align-items:flex-end;
 }
+
 .contact h2{
-  font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.05em;
-  text-transform:none;line-height:1.05;
+  font-size:clamp(1.8rem,4vw,3rem);
+  letter-spacing:-.05em;
+  text-transform:none;
+  line-height:1.05;
 }
-.contact p{margin:10px 0 0;color:var(--muted);font-size:.86rem}
-.contact-links{display:flex;gap:22px;flex-wrap:wrap;font-size:.82rem}
-.contact-links a{color:#e5e5e5;text-decoration:none}
+
+.contact p{
+  margin:10px 0 0;
+  color:var(--muted);
+  font-size:.86rem;
+}
+
+.contact-links{
+  display:flex;
+  gap:22px;
+  flex-wrap:wrap;
+  font-size:.82rem;
+}
+
+.contact-links a{
+  color:#e5e5e5;
+  text-decoration:none;
+}
+
 .contact-links a:hover{text-decoration:underline}
+
 footer{
-  margin-top:68px;padding-top:17px;border-top:1px solid var(--line);
-  display:flex;justify-content:space-between;gap:20px;
-  color:var(--muted);font-size:.68rem;letter-spacing:.05em;
+  margin-top:68px;
+  padding-top:17px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  color:var(--muted);
+  font-size:.68rem;
+  letter-spacing:.05em;
 }
+
+/* RESPONSIVE */
+
 @media(max-width:850px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
-  .info-grid{grid-template-columns:1fr;gap:36px}
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:22px 16px;
+  }
+
+  .info-grid{
+    grid-template-columns:1fr;
+    gap:36px;
+  }
 }
+
 @media(max-width:520px){
   main{padding:21px 17px 42px}
+
   .topbar{font-size:.66rem}
   .topbar nav{gap:14px}
-  .hero{min-height:380px;padding:80px 0 52px}
+
+  .hero{
+    min-height:380px;
+    padding:80px 0 52px;
+  }
+
   .hero-bottom{display:block}
   .location{margin-top:18px}
+
   .section-head{margin-top:56px}
+
   .grid{gap:20px 12px}
+
   .video h3{font-size:.8rem}
-  .film-grid{grid-template-columns:1fr;gap:24px}
+
+  .film-grid{
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+
   .details{gap:20px 17px}
-  .contact{display:block;margin-top:64px}
+
+  .contact{
+    display:block;
+    margin-top:64px;
+  }
+
   .contact-links{margin-top:22px}
   footer{margin-top:54px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
+
 <body>
 <main>
+
+  <!-- NAVIGATION -->
+
   <header class="topbar">
     <div class="mark">FM</div>
+
     <nav aria-label="Main navigation">
       <a href="#work">Work</a>
       <a href="#about">About</a>
@@ -155,90 +424,78 @@ footer{
     </nav>
   </header>
 
+  <!-- HERO -->
+
   <section class="hero">
     <p class="eyebrow">Video editor / Filmmaking / Sound design</p>
+
     <h1>Fariz<br><span>Muhammed.</span></h1>
+
     <div class="hero-bottom">
-      <p class="intro">Video editing, filmmaking and sound design for reels, brands and film projects.</p>
+      <p class="intro">
+        Video editing, filmmaking and sound design for reels, brands and film projects.
+      </p>
+
       <div class="location">Kannur, Kerala, India</div>
     </div>
   </section>
 
+  <!-- WORK -->
+
   <section id="work">
+
     <div class="section-head">
       <h2>Reel based works</h2>
       <span class="section-note">Selected short-form edits</span>
     </div>
 
+    <!-- REEL VIDEOS -->
+
     <div class="grid">
+
       <div class="video reel">
-        <div class="video-frame">
+        <div class="video-frame is-loading">
           <video autoplay muted loop playsinline preload="none">
             <source data-src="showcase_edits/video1.mp4" type="video/mp4">
           </video>
-          <button class="sound-toggle" type="button" aria-label="Unmute video" aria-pressed="false">
-            <svg class="sound-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-              <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"/>
-              <path class="sound-wave" d="M15 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <path class="sound-mute" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </button>
         </div>
         <h3>Project 01</h3>
         <p>MotoShow Edit</p>
       </div>
 
       <div class="video reel">
-        <div class="video-frame">
+        <div class="video-frame is-loading">
           <video autoplay muted loop playsinline preload="none">
             <source data-src="showcase_edits/video2.mp4" type="video/mp4">
           </video>
-          <button class="sound-toggle" type="button" aria-label="Unmute video" aria-pressed="false">
-            <svg class="sound-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-              <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"/>
-              <path class="sound-wave" d="M15 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <path class="sound-mute" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </button>
         </div>
         <h3>Project 02</h3>
         <p>Bridal Reel</p>
       </div>
 
       <div class="video reel">
-        <div class="video-frame">
+        <div class="video-frame is-loading">
           <video autoplay muted loop playsinline preload="none">
             <source data-src="showcase_edits/video3.mp4" type="video/mp4">
           </video>
-          <button class="sound-toggle" type="button" aria-label="Unmute video" aria-pressed="false">
-            <svg class="sound-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-              <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"/>
-              <path class="sound-wave" d="M15 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <path class="sound-mute" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </button>
         </div>
         <h3>Project 03</h3>
         <p>Automotive Reel</p>
       </div>
 
       <div class="video reel">
-        <div class="video-frame">
+        <div class="video-frame is-loading">
           <video autoplay muted loop playsinline preload="none">
             <source data-src="showcase_edits/video4.mp4" type="video/mp4">
           </video>
-          <button class="sound-toggle" type="button" aria-label="Unmute video" aria-pressed="false">
-            <svg class="sound-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-              <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"/>
-              <path class="sound-wave" d="M15 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <path class="sound-mute" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </button>
         </div>
         <h3>Project 04</h3>
         <p>Montage Reel</p>
       </div>
+
     </div>
+
+    <!-- FILM SECTION -->
 
     <div class="section-head">
       <h2>Film based works</h2>
@@ -246,140 +503,290 @@ footer{
     </div>
 
     <div class="film-grid">
+
       <div class="video film">
-        <div class="video-frame">
+
+        <div class="video-frame is-loading">
+
           <video autoplay muted loop playsinline preload="none">
             <source data-src="showcase_edits/film1.mp4" type="video/mp4">
           </video>
-          <button class="sound-toggle" type="button" aria-label="Unmute video" aria-pressed="false">
-            <svg class="sound-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-              <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"/>
-              <path class="sound-wave" d="M15 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <path class="sound-mute" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+
+          <button class="sound-toggle"
+                  type="button"
+                  aria-label="Unmute video"
+                  aria-pressed="false">
+
+            <svg class="sound-icon"
+                 viewBox="0 0 24 24"
+                 width="15"
+                 height="15"
+                 aria-hidden="true">
+
+              <path d="M11 5 6 9H3v6h3l5 4V5Z"
+                    fill="currentColor"/>
+
+              <path class="sound-wave"
+                    d="M15 9a4 4 0 0 1 0 6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"/>
+
+              <path class="sound-mute"
+                    d="m16 9 5 6m0-6-5 6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"/>
+
             </svg>
+
           </button>
+
         </div>
+
         <h3>Film 01</h3>
         <p>Film-based work</p>
+
       </div>
+
     </div>
+
   </section>
 
+  <!-- ABOUT -->
+
   <section id="about">
+
     <div class="section-head">
       <h2>About</h2>
       <span class="section-note">A little about my approach</span>
     </div>
+
     <div class="info-grid">
+
       <div>
-        <p class="copy">I edit promotional videos and social content for businesses, including AutoConcept Kannur.</p>
-        <p class="copy">I also work with filmmaking and sound design to bring each project together.</p>
+        <p class="copy">
+          I edit promotional videos and social content for businesses, including AutoConcept Kannur.
+        </p>
+
+        <p class="copy">
+          I also work with filmmaking and sound design to bring each project together.
+        </p>
       </div>
+
       <div class="details">
+
         <div class="detail">
           <h3>Editing</h3>
           <p>Editing, pacing, colour and finishing.</p>
         </div>
+
         <div class="detail">
           <h3>Filmmaking</h3>
           <p>Composition, framing and shot selection.</p>
         </div>
+
         <div class="detail">
           <h3>Sound design</h3>
           <p>Sound effects, ambience and audio layering.</p>
         </div>
+
         <div class="detail">
           <h3>Content</h3>
           <p>Reels, ads and promotional videos.</p>
         </div>
+
       </div>
+
     </div>
 
-    <div class="section-head" style="margin-top:48px;margin-bottom:12px">
+    <div class="section-head"
+         style="margin-top:48px;margin-bottom:12px">
+
       <h2>Tools</h2>
+
     </div>
+
     <div class="software" aria-label="Editing software">
       <span>Adobe Premiere Pro</span>
       <span>DaVinci Resolve</span>
       <span>CapCut PC</span>
     </div>
+
   </section>
 
+  <!-- CONTACT -->
+
   <section id="contact" class="contact">
+
     <div>
       <p class="eyebrow">For projects &amp; collaborations</p>
+
       <h2>Let’s make<br>something worth watching.</h2>
+
       <p>For editing, film and creative projects.</p>
     </div>
+
     <div class="contact-links">
       <a href="mailto:farizmuhammed82@gmail.com">Email ↗</a>
-      <a href="https://instagram.com/farezmuhmd" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+
+      <a href="https://instagram.com/farezmuhmd"
+         target="_blank"
+         rel="noopener noreferrer">Instagram ↗</a>
     </div>
+
   </section>
+
+  <!-- FOOTER -->
 
   <footer>
     <span>© <span id="year"></span> Fariz Muhammed</span>
     <span>Video editor · Filmmaker · Sound designer</span>
   </footer>
+
 </main>
 
-<script>
-/* Load showcase videos only when they are near the visitor's screen. */
-(() => {
-    const videos = document.querySelectorAll(".video video");
+<!-- VIDEO LOADING AND PLAYBACK SCRIPT -->
 
-    document.querySelectorAll(".sound-toggle").forEach((button) => {
-        button.addEventListener("click", () => {
-            const video = button.closest(".video-frame").querySelector("video");
-            video.muted = !video.muted;
-            button.setAttribute("aria-label", video.muted ? "Unmute video" : "Mute video");
-            button.setAttribute("aria-pressed", String(!video.muted));
-            button.querySelector(".sound-wave").style.display = video.muted ? "none" : "block";
-            button.querySelector(".sound-mute").style.display = video.muted ? "block" : "none";
-        });
+<script>
+(() => {
+
+  const videos = [...document.querySelectorAll(".video video")];
+
+  // SOUND CONTROLS: FILM SECTION ONLY
+
+  document.querySelectorAll(".film .sound-toggle").forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+      const video = button.closest(".video-frame").querySelector("video");
+
+      video.muted = !video.muted;
+
+      button.setAttribute(
+        "aria-label",
+        video.muted ? "Unmute video" : "Mute video"
+      );
+
+      button.setAttribute(
+        "aria-pressed",
+        String(!video.muted)
+      );
+
+      button.querySelector(".sound-wave").style.display =
+        video.muted ? "none" : "block";
+
+      button.querySelector(".sound-mute").style.display =
+        video.muted ? "block" : "none";
+
     });
 
-    function loadVideo(video) {
-        if (video.dataset.loaded) return;
-        const source = video.querySelector("source[data-src]");
-        if (!source) return;
+  });
 
-        source.src = source.dataset.src;
-        source.removeAttribute("data-src");
-        video.dataset.loaded = "true";
-        video.load();
 
-        const playWhenReady = () => {
-            if (video.hasAttribute("autoplay")) {
-                video.play().catch(() => {
-                    /* Some browsers may require a user gesture before autoplay. */
-                });
-            }
-        };
+  // LOAD VIDEO
 
-        if (video.readyState >= 2) {
-            playWhenReady();
+  function loadVideo(video) {
+
+    if (video.dataset.loaded) return;
+
+    const source = video.querySelector("source[data-src]");
+
+    if (!source) return;
+
+    source.src = source.dataset.src;
+
+    source.removeAttribute("data-src");
+
+    video.dataset.loaded = "true";
+
+    video.preload = "auto";
+
+    video.load();
+
+  }
+
+
+  // REMOVE LOADING ANIMATION WHEN READY
+
+  videos.forEach((video) => {
+
+    const frame = video.closest(".video-frame");
+
+    const finishLoading = () => {
+      frame.classList.remove("is-loading");
+    };
+
+    video.addEventListener("loadeddata", finishLoading, {
+      once:true
+    });
+
+    video.addEventListener("canplay", finishLoading, {
+      once:true
+    });
+
+    video.addEventListener("error", finishLoading, {
+      once:true
+    });
+
+  });
+
+
+  // LAZY LOADING AND PLAYBACK OPTIMIZATION
+
+  if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver((entries) => {
+
+      entries.forEach((entry) => {
+
+        const video = entry.target;
+
+        if (entry.isIntersecting) {
+
+          loadVideo(video);
+
+          video.play().catch(() => {});
+
         } else {
-            video.addEventListener("loadeddata", playWhenReady, { once: true });
+
+          video.pause();
+
         }
-    }
 
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    loadVideo(entry.target);
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { rootMargin: "180px 0px", threshold: 0.01 });
+      });
 
-        videos.forEach((video) => observer.observe(video));
-    } else {
-        videos.forEach(loadVideo);
-    }
+    }, {
+      rootMargin:"650px 0px",
+      threshold:0.05
+    });
+
+    videos.forEach((video) => {
+      observer.observe(video);
+    });
+
+  } else {
+
+    videos.forEach((video) => {
+
+      loadVideo(video);
+
+      video.play().catch(() => {});
+
+    });
+
+  }
+
+
+  // AUTOMATIC COPYRIGHT YEAR
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
 })();
-document.getElementById("year").textContent = new Date().getFullYear();
 </script>
+
 </body>
 </html>
