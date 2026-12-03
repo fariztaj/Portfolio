@@ -217,6 +217,8 @@ h2{
   background:#080808;
   object-fit:cover;
   border-radius:10px;
+  transform:translateZ(0);
+  backface-visibility:hidden;
 }
 
 .video.reel video{aspect-ratio:9/16}
@@ -291,8 +293,19 @@ h2{
 }
 
 .software span{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
   font-size:.82rem;
   color:#d0d0d0;
+}
+
+.software svg{
+  width:17px;
+  height:17px;
+  flex:0 0 17px;
+  color:#bdbdbd;
+  opacity:.9;
 }
 
 .contact{
@@ -584,9 +597,29 @@ footer{
     </div>
 
     <div class="software" aria-label="Editing and post-production tools">
-      <span>Adobe Premiere Pro</span>
-      <span>DaVinci Resolve</span>
-      <span>CapCut PC</span>
+      <span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M7 17V7h4.1c2.5 0 3.9 1.3 3.9 3.5S13.6 14 11.1 14H9.3v3H7Zm2.3-5h1.6c1.2 0 1.8-.5 1.8-1.5S12.1 9 10.9 9H9.3v3Z" fill="currentColor"/>
+        </svg>
+        Adobe Premiere Pro
+      </span>
+
+      <span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.8c-2.1 3.2-4.7 5.7-4.7 9.1a4.7 4.7 0 0 0 9.4 0c0-3.4-2.6-5.9-4.7-9.1Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M5.1 7.4c-1.3 2-2.2 3.7-2.2 5.6a3.4 3.4 0 0 0 4.7 3.2M18.9 7.4c1.3 2 2.2 3.7 2.2 5.6a3.4 3.4 0 0 1-4.7 3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        DaVinci Resolve
+      </span>
+
+      <span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 4.5 20 19.5M20 4.5 4 19.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M8 3.5h8M8 20.5h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        CapCut PC
+      </span>
     </div>
 
   </section>
@@ -596,7 +629,7 @@ footer{
     <div>
       <p class="eyebrow">For projects &amp; collaborations</p>
 
-      <h2>Let’s make<br>something worth watching.</h2>
+      <h2>let’s make<br>something worth watching.</h2>
 
       <p>For editing, film and creative projects.</p>
     </div>
@@ -627,6 +660,7 @@ footer{
   if (year) year.textContent = new Date().getFullYear();
 
   let activeVideo = null;
+  const visibility = new Map(videos.map(video => [video, 0]));
 
   function setLoading(video, loading) {
     const frame = video.closest(".video-frame");
@@ -639,14 +673,23 @@ footer{
     video.load();
   }
 
-  videos.forEach((video) => {
+  videos.forEach(video => {
     video.muted = true;
+    video.defaultMuted = true;
     video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
 
     video.addEventListener("loadstart", () => setLoading(video, true));
     video.addEventListener("waiting", () => setLoading(video, true));
     video.addEventListener("stalled", () => setLoading(video, true));
-    video.addEventListener("canplay", () => setLoading(video, false));
+    video.addEventListener("canplay", () => {
+      setLoading(video, false);
+
+      if ((visibility.get(video) || 0) >= 0.15 && activeVideo === video && video.paused) {
+        video.play().catch(() => {});
+      }
+    });
     video.addEventListener("playing", () => setLoading(video, false));
     video.addEventListener("error", () => {
       setLoading(video, false);
@@ -657,7 +700,7 @@ footer{
   async function playVideo(video) {
     if (!video) return;
 
-    videos.forEach((other) => {
+    videos.forEach(other => {
       if (other !== video) other.pause();
     });
 
@@ -667,13 +710,54 @@ footer{
     try {
       await video.play();
     } catch (error) {
-      console.warn("Video playback was blocked:", error);
-      setLoading(video, false);
+      console.warn("Automatic video playback was blocked:", error);
     }
   }
 
-  frames.forEach((frame) => {
-    frame.addEventListener("click", (event) => {
+  function pauseActiveVideo() {
+    if (activeVideo) activeVideo.pause();
+    activeVideo = null;
+  }
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const video = entry.target;
+        visibility.set(video, entry.isIntersecting ? entry.intersectionRatio : 0);
+
+        if (entry.isIntersecting) loadVideo(video);
+      });
+
+      let bestVideo = null;
+      let bestRatio = 0;
+
+      visibility.forEach((ratio, video) => {
+        if (ratio >= 0.15 && ratio > bestRatio) {
+          bestVideo = video;
+          bestRatio = ratio;
+        }
+      });
+
+      if (bestVideo) {
+        if (activeVideo !== bestVideo || bestVideo.paused) {
+          playVideo(bestVideo);
+        }
+      } else {
+        pauseActiveVideo();
+      }
+    }, {
+      root: null,
+      rootMargin: "100px 0px",
+      threshold: [0, 0.15, 0.3, 0.5, 0.75, 1]
+    });
+
+    videos.forEach(video => observer.observe(video));
+  } else {
+    if (videos[0]) playVideo(videos[0]);
+  }
+
+  frames.forEach(frame => {
+    frame.addEventListener("click", event => {
       if (event.target.closest(".sound-toggle")) return;
 
       const video = frame.querySelector("video");
@@ -688,8 +772,8 @@ footer{
     });
   });
 
-  document.querySelectorAll(".film .sound-toggle").forEach((button) => {
-    button.addEventListener("click", (event) => {
+  document.querySelectorAll(".film .sound-toggle").forEach(button => {
+    button.addEventListener("click", event => {
       event.stopPropagation();
 
       const video = button.closest(".video-frame").querySelector("video");
@@ -702,51 +786,8 @@ footer{
     });
   });
 
-  if ("IntersectionObserver" in window) {
-    const visibility = new Map(videos.map((video) => [video, 0]));
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const video = entry.target;
-        visibility.set(video, entry.isIntersecting ? entry.intersectionRatio : 0);
-
-        if (entry.isIntersecting) loadVideo(video);
-      });
-
-      let bestVideo = null;
-      let bestRatio = 0;
-
-      visibility.forEach((ratio, video) => {
-        if (ratio >= 0.4 && ratio > bestRatio) {
-          bestVideo = video;
-          bestRatio = ratio;
-        }
-      });
-
-      if (bestVideo) {
-        if (activeVideo !== bestVideo || bestVideo.paused) {
-          playVideo(bestVideo);
-        }
-      } else if (activeVideo) {
-        activeVideo.pause();
-        activeVideo = null;
-      }
-    }, {
-      root: null,
-      rootMargin: "250px 0px",
-      threshold: [0, 0.4, 0.6, 0.8, 1]
-    });
-
-    videos.forEach((video) => observer.observe(video));
-  } else {
-    videos.forEach(loadVideo);
-  }
-
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      videos.forEach((video) => video.pause());
-      activeVideo = null;
-    }
+    if (document.hidden) pauseActiveVideo();
   });
 })();
 </script>
