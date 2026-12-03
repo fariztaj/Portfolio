@@ -650,41 +650,40 @@ footer{
 
 <script>
 (() => {
-  const videos = [...document.querySelectorAll(".video video")];
+  const videos = Array.from(document.querySelectorAll(".video video"));
+  const frames = Array.from(document.querySelectorAll(".video-frame"));
 
-  // Sound controls are available only in the film section.
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Film sound button. Reel videos remain muted and have no sound control.
   document.querySelectorAll(".film .sound-toggle").forEach((button) => {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
       const video = button.closest(".video-frame").querySelector("video");
       video.muted = !video.muted;
-
-      button.setAttribute(
-        "aria-label",
-        video.muted ? "Unmute video" : "Mute video"
-      );
+      button.setAttribute("aria-label", video.muted ? "Unmute video" : "Mute video");
       button.setAttribute("aria-pressed", String(!video.muted));
-      button.querySelector(".sound-wave").style.display =
-        video.muted ? "none" : "block";
-      button.querySelector(".sound-mute").style.display =
-        video.muted ? "block" : "none";
+      button.querySelector(".sound-wave").style.display = video.muted ? "none" : "block";
+      button.querySelector(".sound-mute").style.display = video.muted ? "block" : "none";
     });
   });
 
-  function setLoading(video, isLoading) {
+  function setLoading(video, loading) {
     const frame = video.closest(".video-frame");
-    if (frame) frame.classList.toggle("is-loading", isLoading);
+    if (frame) frame.classList.toggle("is-loading", loading);
   }
 
-  // Show the spinner during initial loading and whenever playback buffers.
   videos.forEach((video) => {
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "none";
+
     video.addEventListener("loadstart", () => setLoading(video, true));
     video.addEventListener("waiting", () => setLoading(video, true));
     video.addEventListener("stalled", () => setLoading(video, true));
     video.addEventListener("seeking", () => setLoading(video, true));
-
     video.addEventListener("canplay", () => setLoading(video, false));
     video.addEventListener("playing", () => setLoading(video, false));
-    video.addEventListener("seeked", () => setLoading(video, false));
     video.addEventListener("error", () => setLoading(video, false));
   });
 
@@ -694,30 +693,17 @@ footer{
     const source = video.querySelector("source[data-src]");
     if (!source) return;
 
-    source.src = source.dataset.src;
+    // Use the existing relative file path, without changing the asset folder.
+    source.setAttribute("src", source.getAttribute("data-src"));
     source.removeAttribute("data-src");
     video.dataset.loaded = "true";
     video.load();
   }
 
-  // Respect data-saving settings and weak mobile connections.
-  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  const slowConnection = !!(
-    (connection && (
-      connection.saveData ||
-      ["slow-2g", "2g", "3g"].includes(connection.effectiveType)
-    )) ||
-    (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
-    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
-  );
-  const reducedMotion = window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const autoPlaybackAllowed = !slowConnection && !reducedMotion;
-
   async function playVideo(video) {
-    // Only one video can play at a time, saving memory, battery and CPU.
-    videos.forEach((otherVideo) => {
-      if (otherVideo !== video) otherVideo.pause();
+    // Stop all other videos first to avoid multiple decoders using device resources.
+    videos.forEach((other) => {
+      if (other !== video) other.pause();
     });
 
     loadVideo(video);
@@ -725,57 +711,56 @@ footer{
     try {
       await video.play();
     } catch (error) {
+      // Keep the video ready; a tap can retry if autoplay is blocked by the browser.
       setLoading(video, false);
     }
   }
 
-  // On slow/data-saving connections, wait for the visitor to tap a video.
-  // This prevents the portfolio from downloading several large MP4 files.
-  videos.forEach((video) => {
-    video.addEventListener("click", () => playVideo(video));
+  // A tap always loads/plays the selected video, including on browsers without
+  // IntersectionObserver and on devices using data-saving mode.
+  frames.forEach((frame) => {
+    frame.addEventListener("click", (event) => {
+      if (event.target.closest(".sound-toggle")) return;
+      const video = frame.querySelector("video");
+      if (!video) return;
+
+      if (video.paused) {
+        playVideo(video);
+      } else {
+        video.pause();
+      }
+    });
   });
 
-  if ("IntersectionObserver" in window && autoPlaybackAllowed) {
-    // Load only videos approaching the viewport, not the whole page at once.
-    const preloadObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          loadVideo(entry.target);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      rootMargin: "220px 0px",
-      threshold: 0
-    });
-
-    // Play only when a meaningful part of the video is visible.
-    const playbackObserver = new IntersectionObserver((entries) => {
+  // Load and play only the video the visitor has actually scrolled to.
+  // This avoids downloading all five videos when the page first opens.
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const video = entry.target;
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
           playVideo(video);
         } else {
           video.pause();
         }
       });
     }, {
+      root: null,
       rootMargin: "0px",
-      threshold: [0, 0.35]
+      threshold: [0, 0.25]
     });
 
-    videos.forEach((video) => {
-      preloadObserver.observe(video);
-      playbackObserver.observe(video);
-    });
+    videos.forEach((video) => observer.observe(video));
+  } else {
+    // Older browser fallback: load the first video; visitors can tap any video.
+    if (videos.length) loadVideo(videos[0]);
   }
 
-  // Stop decoding video when the visitor switches tabs or minimizes the page.
+  // Pause playback when the page is hidden to save battery and processing.
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) videos.forEach((video) => video.pause());
   });
-
-  document.getElementById("year").textContent = new Date().getFullYear();
 })();
 </script>
 
