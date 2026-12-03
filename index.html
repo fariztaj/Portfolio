@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -134,8 +135,6 @@ h2{
 
 .video{min-width:0}
 
-/* VIDEO FRAME AND LOADING ANIMATION */
-
 .video-frame{
   position:relative;
   overflow:hidden;
@@ -181,8 +180,6 @@ h2{
   display:none;
 }
 
-/* FILM SOUND BUTTON */
-
 .sound-toggle{
   position:absolute;
   right:8px;
@@ -211,8 +208,6 @@ h2{
   outline:2px solid #fff;
   outline-offset:3px;
 }
-
-/* VIDEO STYLING */
 
 .video video,
 .video iframe,
@@ -245,8 +240,6 @@ h2{
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:26px;
 }
-
-/* ABOUT SECTION */
 
 .info-grid{
   display:grid;
@@ -303,8 +296,6 @@ h2{
   color:#d0d0d0;
 }
 
-/* CONTACT */
-
 .contact{
   margin-top:82px;
   padding:26px 0 0;
@@ -353,8 +344,6 @@ footer{
   font-size:.68rem;
   letter-spacing:.05em;
 }
-
-/* RESPONSIVE */
 
 @media(max-width:850px){
   .grid{
@@ -414,8 +403,6 @@ footer{
 <body>
 <main>
 
-  <!-- NAVIGATION -->
-
   <header class="topbar">
     <div class="mark">fm</div>
 
@@ -425,8 +412,6 @@ footer{
       <a href="#contact">Contact</a>
     </nav>
   </header>
-
-  <!-- HERO -->
 
   <section class="hero">
     <p class="eyebrow">Video editing / Videography / Camera work</p>
@@ -442,8 +427,6 @@ footer{
     </div>
   </section>
 
-  <!-- WORK -->
-
   <section id="work">
 
     <div class="section-head">
@@ -451,14 +434,12 @@ footer{
       <span class="section-note">Selected short-form edits</span>
     </div>
 
-    <!-- REEL VIDEOS -->
-
     <div class="grid">
 
       <div class="video reel">
         <div class="video-frame is-loading">
           <video muted loop playsinline preload="none">
-            <source data-src="showcase_edits/video1.mp4" type="video/mp4">
+            <source src="showcase_edits/video1.mp4" type="video/mp4">
           </video>
         </div>
         <h3>Project 01</h3>
@@ -468,7 +449,7 @@ footer{
       <div class="video reel">
         <div class="video-frame is-loading">
           <video muted loop playsinline preload="none">
-            <source data-src="showcase_edits/video2.mp4" type="video/mp4">
+            <source src="showcase_edits/video2.mp4" type="video/mp4">
           </video>
         </div>
         <h3>Project 02</h3>
@@ -478,7 +459,7 @@ footer{
       <div class="video reel">
         <div class="video-frame is-loading">
           <video muted loop playsinline preload="none">
-            <source data-src="showcase_edits/video3.mp4" type="video/mp4">
+            <source src="showcase_edits/video3.mp4" type="video/mp4">
           </video>
         </div>
         <h3>Project 03</h3>
@@ -488,7 +469,7 @@ footer{
       <div class="video reel">
         <div class="video-frame is-loading">
           <video muted loop playsinline preload="none">
-            <source data-src="showcase_edits/video4.mp4" type="video/mp4">
+            <source src="showcase_edits/video4.mp4" type="video/mp4">
           </video>
         </div>
         <h3>Project 04</h3>
@@ -496,8 +477,6 @@ footer{
       </div>
 
     </div>
-
-    <!-- FILM SECTION -->
 
     <div class="section-head">
       <h2>Film based works</h2>
@@ -511,7 +490,7 @@ footer{
         <div class="video-frame is-loading">
 
           <video muted loop playsinline preload="none">
-            <source data-src="showcase_edits/film1.mp4" type="video/mp4">
+            <source src="showcase_edits/film1.mp4" type="video/mp4">
           </video>
 
           <button class="sound-toggle"
@@ -556,8 +535,6 @@ footer{
     </div>
 
   </section>
-
-  <!-- ABOUT -->
 
   <section id="about">
 
@@ -615,8 +592,6 @@ footer{
 
   </section>
 
-  <!-- CONTACT -->
-
   <section id="contact" class="contact">
 
     <div>
@@ -637,8 +612,6 @@ footer{
 
   </section>
 
-  <!-- FOOTER -->
-
   <footer>
     <span>© <span id="year"></span> fariz muhammed</span>
     <span>Video editor · Videographer · Filmmaker</span>
@@ -646,25 +619,31 @@ footer{
 
 </main>
 
-<!-- VIDEO LOADING AND PLAYBACK SCRIPT -->
-
 <script>
 (() => {
   const videos = Array.from(document.querySelectorAll(".video video"));
   const frames = Array.from(document.querySelectorAll(".video-frame"));
+  const visibility = new Map();
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 
-  // Film sound button. Reel videos remain muted and have no sound control.
+  // Film sound control only. Reel videos remain muted.
   document.querySelectorAll(".film .sound-toggle").forEach((button) => {
     button.addEventListener("click", (event) => {
       event.stopPropagation();
       const video = button.closest(".video-frame").querySelector("video");
       video.muted = !video.muted;
-      button.setAttribute("aria-label", video.muted ? "Unmute video" : "Mute video");
+
+      button.setAttribute(
+        "aria-label",
+        video.muted ? "Unmute video" : "Mute video"
+      );
       button.setAttribute("aria-pressed", String(!video.muted));
-      button.querySelector(".sound-wave").style.display = video.muted ? "none" : "block";
-      button.querySelector(".sound-mute").style.display = video.muted ? "block" : "none";
+      button.querySelector(".sound-wave").style.display =
+        video.muted ? "none" : "block";
+      button.querySelector(".sound-mute").style.display =
+        video.muted ? "block" : "none";
     });
   });
 
@@ -676,7 +655,6 @@ footer{
   videos.forEach((video) => {
     video.muted = true;
     video.playsInline = true;
-    video.preload = "none";
 
     video.addEventListener("loadstart", () => setLoading(video, true));
     video.addEventListener("waiting", () => setLoading(video, true));
@@ -684,43 +662,56 @@ footer{
     video.addEventListener("seeking", () => setLoading(video, true));
     video.addEventListener("canplay", () => setLoading(video, false));
     video.addEventListener("playing", () => setLoading(video, false));
-    video.addEventListener("error", () => setLoading(video, false));
+    video.addEventListener("seeked", () => setLoading(video, false));
+
+    video.addEventListener("error", () => {
+      setLoading(video, false);
+      console.error(
+        "Could not load video:",
+        video.currentSrc || video.querySelector("source")?.src,
+        "Check the file path, filename, and MP4 encoding."
+      );
+    });
   });
 
   function loadVideo(video) {
-    if (video.dataset.loaded === "true") return;
-
-    const source = video.querySelector("source[data-src]");
-    if (!source) return;
-
-    // Use the existing relative file path, without changing the asset folder.
-    source.setAttribute("src", source.getAttribute("data-src"));
-    source.removeAttribute("data-src");
-    video.dataset.loaded = "true";
+    if (video.dataset.initialized === "true") return;
+    video.dataset.initialized = "true";
     video.load();
   }
 
+  let activeVideo = null;
+
   async function playVideo(video) {
-    // Stop all other videos first to avoid multiple decoders using device resources.
+    if (!video) return;
+
+    // Keep just one video decoding/playing at a time.
     videos.forEach((other) => {
       if (other !== video) other.pause();
     });
 
     loadVideo(video);
+    activeVideo = video;
 
     try {
       await video.play();
     } catch (error) {
-      // Keep the video ready; a tap can retry if autoplay is blocked by the browser.
       setLoading(video, false);
+      console.warn("Playback was blocked or the video could not play:", error);
     }
   }
 
-  // A tap always loads/plays the selected video, including on browsers without
-  // IntersectionObserver and on devices using data-saving mode.
+  function pauseAllExcept(video) {
+    videos.forEach((item) => {
+      if (item !== video) item.pause();
+    });
+  }
+
+  // Tapping a video always attempts playback.
   frames.forEach((frame) => {
     frame.addEventListener("click", (event) => {
       if (event.target.closest(".sound-toggle")) return;
+
       const video = frame.querySelector("video");
       if (!video) return;
 
@@ -728,41 +719,61 @@ footer{
         playVideo(video);
       } else {
         video.pause();
+        if (activeVideo === video) activeVideo = null;
       }
     });
   });
 
-  // Load and play only the video the visitor has actually scrolled to.
-  // This avoids downloading all five videos when the page first opens.
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        const video = entry.target;
+        visibility.set(entry.target, entry.isIntersecting
+          ? entry.intersectionRatio
+          : 0
+        );
+      });
 
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
-          playVideo(video);
-        } else {
-          video.pause();
+      // Select the most visible video.
+      let bestVideo = null;
+      let bestRatio = 0;
+
+      videos.forEach((video) => {
+        const ratio = visibility.get(video) || 0;
+        if (ratio >= 0.25 && ratio > bestRatio) {
+          bestVideo = video;
+          bestRatio = ratio;
         }
       });
+
+      if (bestVideo) {
+        if (activeVideo !== bestVideo || bestVideo.paused) {
+          playVideo(bestVideo);
+        } else {
+          pauseAllExcept(bestVideo);
+        }
+      } else {
+        videos.forEach((video) => video.pause());
+        activeVideo = null;
+      }
     }, {
       root: null,
       rootMargin: "0px",
-      threshold: [0, 0.25]
+      threshold: [0, 0.25, 0.5, 0.75, 1]
     });
 
     videos.forEach((video) => observer.observe(video));
-  } else {
-    // Older browser fallback: load the first video; visitors can tap any video.
-    if (videos.length) loadVideo(videos[0]);
   }
 
-  // Pause playback when the page is hidden to save battery and processing.
+  // Pause videos when the visitor changes tabs or minimizes the browser.
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) videos.forEach((video) => video.pause());
+    if (document.hidden) {
+      videos.forEach((video) => video.pause());
+      activeVideo = null;
+    }
   });
 })();
 </script>
 
 </body>
 </html>
+```
