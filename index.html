@@ -44,7 +44,7 @@ main{
   justify-content:space-between;
   align-items:center;
   padding:5px 0 20px;
-  border-bottom:1px solid var(--line);
+  border-bottom:0;
   font-size:.72rem;
   letter-spacing:.12em;
   text-transform:uppercase;
@@ -62,7 +62,7 @@ main{
   display:flex;
   flex-direction:column;
   justify-content:center;
-  border-bottom:1px solid var(--line);
+  border-bottom:0;
 }
 
 .eyebrow{
@@ -172,12 +172,15 @@ h2{
 .video-frame video{
   position:relative;
   z-index:1;
+  opacity:1;
+  transition:opacity .35s ease;
+  will-change:opacity;
 }
 
-.video-frame:not(.is-loading)::before,
-.video-frame:not(.is-loading)::after{
-  display:none;
-}
+.video-frame.is-loading video{opacity:0}
+.video-frame:not(.is-loading) video{opacity:1}
+.video-frame::before{display:none !important}
+.video-frame:not(.is-loading)::after{display:none}
 
 .sound-toggle{
   position:absolute;
@@ -199,7 +202,6 @@ h2{
 }
 
 .sound-toggle:hover{background:rgba(0,0,0,.82)}
-
 .sound-wave{display:none}
 .sound-mute{display:block}
 
@@ -248,7 +250,7 @@ h2{
   grid-template-columns:1fr 1fr;
   gap:60px;
   padding:28px 0 0;
-  border-top:1px solid var(--line);
+  border-top:0;
 }
 
 .copy{
@@ -267,7 +269,7 @@ h2{
 }
 
 .detail{
-  border-top:1px solid var(--line);
+  border-top:0;
   padding-top:11px;
 }
 
@@ -312,7 +314,7 @@ h2{
 .contact{
   margin-top:82px;
   padding:26px 0 0;
-  border-top:1px solid var(--line);
+  border-top:0;
   display:flex;
   justify-content:space-between;
   gap:30px;
@@ -349,7 +351,7 @@ h2{
 footer{
   margin-top:68px;
   padding-top:17px;
-  border-top:1px solid var(--line);
+  border-top:0;
   display:flex;
   justify-content:space-between;
   gap:20px;
@@ -385,9 +387,7 @@ footer{
   .location{margin-top:18px}
 
   .section-head{margin-top:56px}
-
   .grid{gap:20px 12px}
-
   .video h3{font-size:.8rem}
 
   .film-grid{
@@ -507,9 +507,7 @@ footer{
     <div class="film-grid">
 
       <div class="video film">
-
         <div class="video-frame is-loading">
-
           <video autoplay muted="muted" loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate">
             <source src="./showcase_edits/film1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
             <source src="./showcase_edits/film1.webm" type='video/webm; codecs="vp09.00.10.08, opus"'>
@@ -545,14 +543,11 @@ footer{
                     stroke-linecap="round"/>
 
             </svg>
-
           </button>
-
         </div>
 
         <h3>Film 01</h3>
         <p>Film-based work</p>
-
       </div>
 
     </div>
@@ -602,12 +597,11 @@ footer{
 
     <div class="section-head"
          style="margin-top:48px;margin-bottom:12px">
-
       <h2>Tools</h2>
-
     </div>
 
     <div class="software" aria-label="Editing and post-production tools">
+
       <span>
         <svg viewBox="0 0 32 32" role="img" aria-label="Adobe Premiere Pro">
           <rect x="2" y="2" width="28" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
@@ -618,21 +612,26 @@ footer{
       </span>
 
       <span>
-        <svg viewBox="0 0 32 32" role="img" aria-label="DaVinci Resolve">
-          <path d="M15.9 3.2c-4.7 0-8.2 3.5-8.2 8.1 0 2.3 1.1 4.1 2.8 5.5 1.4-2.3 3.1-4.5 5.4-6.5 2.2 2 4 4.2 5.4 6.5 1.7-1.4 2.8-3.2 2.8-5.5 0-4.6-3.5-8.1-8.2-8.1Z" fill="currentColor"/>
-          <path d="M8.1 13.4c-2.4 0-4.3 1.9-4.3 4.4 0 4.3 4.4 7.7 10.1 8.8-.4-3.1-1.4-6.1-3.1-8.8-1.3-2.1-1.9-4.4-2.7-4.4Z" fill="currentColor"/>
-          <path d="M23.9 13.4c-2.4 0-1.4 2.3-2.7 4.4-1.7 2.7-2.7 5.7-3.1 8.8 5.7-1.1 10.1-4.5 10.1-8.8 0-2.5-1.9-4.4-4.3-4.4Z" fill="currentColor"/>
+        <svg viewBox="0 0 48 48" role="img" aria-label="DaVinci Resolve">
+          <path d="M24 4.5c-6.1 0-10.2 4.2-10.2 9.8 0 5.1 4.6 9.5 10.2 13.1 5.6-3.6 10.2-8 10.2-13.1 0-5.6-4.1-9.8-10.2-9.8Z" fill="currentColor"/>
+          <path d="M8.7 18.3c-4.1 0-6.7 2.9-6.7 6.8 0 7.5 7.4 13.1 17.5 15.2.2-6.2-1.6-12-5.2-16.7-1.8-2.4-3.3-5.3-5.6-5.3Z" fill="currentColor" opacity=".78"/>
+          <path d="M39.3 18.3c-2.3 0-3.8 2.9-5.6 5.3-3.6 4.7-5.4 10.5-5.2 16.7C38.6 38.2 46 32.6 46 25.1c0-3.9-2.6-6.8-6.7-6.8Z" fill="currentColor" opacity=".58"/>
         </svg>
         DaVinci Resolve
       </span>
 
       <span>
-        <svg viewBox="0 0 32 32" role="img" aria-label="CapCut">
-          <path d="M5 8.2h8.3c1.8 0 3.1.7 4.2 2.1l9.5 13.5h-8.3c-1.8 0-3.1-.7-4.2-2.1L5 8.2Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M27 8.2h-8.3c-1.8 0-3.1.7-4.2 2.1L5 23.8h8.3c1.8 0 3.1-.7 4.2-2.1L27 8.2Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        <svg viewBox="0 0 48 48" role="img" aria-label="CapCut">
+          <path d="M7 13.5c0-3.6 2.9-6.5 6.5-6.5h19c3.6 0 6.5 2.9 6.5 6.5v2.1L12.2 30.2c-2.1 1.2-3.2 2.7-3.2 4.7 0 2.5 2 4.5 4.5 4.5h21c2.5 0 4.5-2 4.5-4.5v-2.1L8.9 17.8C7.7 16.8 7 15.3 7 13.5Z"
+                fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M41 13.5v2.1L12.2 30.2"
+                fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M41 34.9v-2.1L8.9 17.8"
+                fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
         </svg>
         CapCut PC
       </span>
+
     </div>
 
   </section>
@@ -641,15 +640,12 @@ footer{
 
     <div>
       <p class="eyebrow">For projects &amp; collaborations</p>
-
       <h2>let’s make<br>something worth watching.</h2>
-
       <p>For editing, film and creative projects.</p>
     </div>
 
     <div class="contact-links">
       <a href="mailto:farizmuhammed82@gmail.com">Email ↗</a>
-
       <a href="https://instagram.com/farezmuhmd"
          target="_blank"
          rel="noopener noreferrer">Instagram ↗</a>
@@ -722,14 +718,13 @@ footer{
         if (video._hlsInstance) video._hlsInstance.destroy();
 
         const hls = new Hls({
-          enableWorker: true,
-          lowLatencyMode: false,
-          backBufferLength: 30,
-          maxBufferLength: 30
+          enableWorker:true,
+          lowLatencyMode:false,
+          backBufferLength:30,
+          maxBufferLength:30
         });
 
         video._hlsInstance = hls;
-
         hls.attachMedia(video);
 
         hls.on(Hls.Events.MEDIA_ATTACHED, () => {
@@ -773,6 +768,7 @@ footer{
     video.setAttribute("webkit-playsinline", "");
     video.setAttribute("autoplay", "");
     video.setAttribute("preload", "metadata");
+    video.setAttribute("disablepictureinpicture", "");
 
     setLoading(video, true);
 
@@ -831,7 +827,7 @@ footer{
 
     video.addEventListener("error", () => {
       clearInterval(stallCheck);
-    }, { once:true });
+    }, {once:true});
   });
 
   async function playVideo(video) {
@@ -841,9 +837,7 @@ footer{
 
     try {
       const result = video.play();
-      if (result && typeof result.then === "function") {
-        await result;
-      }
+      if (result && typeof result.then === "function") await result;
     } catch (error) {
       console.warn("Autoplay attempt failed:", error);
     }
@@ -881,12 +875,12 @@ footer{
   });
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", startAllVideos, { once:true });
+    document.addEventListener("DOMContentLoaded", startAllVideos, {once:true});
   } else {
     startAllVideos();
   }
 
-  window.addEventListener("load", startAllVideos, { once:true });
+  window.addEventListener("load", startAllVideos, {once:true});
 
   document.querySelectorAll(".film .sound-toggle").forEach(button => {
     button.addEventListener("click", event => {
