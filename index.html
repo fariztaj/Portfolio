@@ -451,8 +451,10 @@ footer{
 
       <div class="video reel">
         <div class="video-frame is-loading">
-          <video autoplay muted="muted" loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate">
-            <source src="./showcase_edits/video1.mp4" type="video/mp4">
+          <video autoplay muted="muted" loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate">
+            <source src="./showcase_edits/video1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+            <source src="./showcase_edits/video1.webm" type='video/webm; codecs="vp09.00.10.08, opus"'>
+            <source src="./showcase_edits/video1.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
           </video>
         </div>
         <h3>Project 01</h3>
@@ -461,8 +463,10 @@ footer{
 
       <div class="video reel">
         <div class="video-frame is-loading">
-          <video autoplay muted="muted" loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate">
-            <source src="./showcase_edits/video2.mp4" type="video/mp4">
+          <video autoplay muted="muted" loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate">
+            <source src="./showcase_edits/video2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+            <source src="./showcase_edits/video2.webm" type='video/webm; codecs="vp09.00.10.08, opus"'>
+            <source src="./showcase_edits/video2.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
           </video>
         </div>
         <h3>Project 02</h3>
@@ -471,8 +475,10 @@ footer{
 
       <div class="video reel">
         <div class="video-frame is-loading">
-          <video autoplay muted="muted" loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate">
-            <source src="./showcase_edits/video3.mp4" type="video/mp4">
+          <video autoplay muted="muted" loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate">
+            <source src="./showcase_edits/video3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+            <source src="./showcase_edits/video3.webm" type='video/webm; codecs="vp09.00.10.08, opus"'>
+            <source src="./showcase_edits/video3.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
           </video>
         </div>
         <h3>Project 03</h3>
@@ -481,8 +487,10 @@ footer{
 
       <div class="video reel">
         <div class="video-frame is-loading">
-          <video autoplay muted="muted" loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate">
-            <source src="./showcase_edits/video4.mp4" type="video/mp4">
+          <video autoplay muted="muted" loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate">
+            <source src="./showcase_edits/video4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+            <source src="./showcase_edits/video4.webm" type='video/webm; codecs="vp09.00.10.08, opus"'>
+            <source src="./showcase_edits/video4.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
           </video>
         </div>
         <h3>Project 04</h3>
@@ -502,8 +510,10 @@ footer{
 
         <div class="video-frame is-loading">
 
-          <video autoplay muted="muted" loop playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate">
-            <source src="./showcase_edits/film1.mp4" type="video/mp4">
+          <video autoplay muted="muted" loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate">
+            <source src="./showcase_edits/film1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+            <source src="./showcase_edits/film1.webm" type='video/webm; codecs="vp09.00.10.08, opus"'>
+            <source src="./showcase_edits/film1.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
           </video>
 
           <button class="sound-toggle"
@@ -666,6 +676,92 @@ footer{
     if (frame) frame.classList.toggle("is-loading", loading);
   }
 
+  let hlsLibraryPromise;
+
+  function loadHlsLibrary() {
+    if (window.Hls) return Promise.resolve(window.Hls);
+    if (hlsLibraryPromise) return hlsLibraryPromise;
+
+    hlsLibraryPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/hls.js@latest";
+      script.async = true;
+      script.onload = () => window.Hls
+        ? resolve(window.Hls)
+        : reject(new Error("hls.js did not initialize"));
+      script.onerror = () => reject(new Error("Unable to load hls.js"));
+      document.head.appendChild(script);
+    });
+
+    return hlsLibraryPromise;
+  }
+
+  function getHlsUrl(video) {
+    if (video.dataset.hls) return video.dataset.hls;
+
+    const hlsSource = [...video.querySelectorAll("source")]
+      .find(source => /\.m3u8(?:$|[?#])/i.test(source.src));
+
+    return hlsSource ? hlsSource.src : "";
+  }
+
+  async function attachHls(video) {
+    const hlsUrl = getHlsUrl(video);
+    if (!hlsUrl) return false;
+
+    if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      video.src = hlsUrl;
+      video.load();
+      return true;
+    }
+
+    try {
+      const Hls = await loadHlsLibrary();
+
+      if (Hls.isSupported()) {
+        if (video._hlsInstance) video._hlsInstance.destroy();
+
+        const hls = new Hls({
+          enableWorker: true,
+          lowLatencyMode: false,
+          backBufferLength: 30,
+          maxBufferLength: 30
+        });
+
+        video._hlsInstance = hls;
+
+        hls.attachMedia(video);
+
+        hls.on(Hls.Events.MEDIA_ATTACHED, () => {
+          hls.loadSource(hlsUrl);
+        });
+
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          playVideo(video);
+        });
+
+        hls.on(Hls.Events.ERROR, (_event, data) => {
+          if (!data.fatal) return;
+
+          if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+            hls.startLoad();
+          } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+            hls.recoverMediaError();
+          } else {
+            hls.destroy();
+            setLoading(video, false);
+          }
+        });
+
+        return true;
+      }
+    } catch (error) {
+      console.warn("HLS playback setup failed:", error);
+    }
+
+    return false;
+  }
+
   videos.forEach(video => {
     video.muted = true;
     video.defaultMuted = true;
@@ -674,7 +770,9 @@ footer{
 
     video.setAttribute("muted", "");
     video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
     video.setAttribute("autoplay", "");
+    video.setAttribute("preload", "metadata");
 
     setLoading(video, true);
 
@@ -684,10 +782,13 @@ footer{
     video.addEventListener("seeking", () => setLoading(video, true));
 
     video.addEventListener("playing", () => setLoading(video, false));
+
     video.addEventListener("canplay", () => {
       if (!video.paused) setLoading(video, false);
     });
+
     video.addEventListener("timeupdate", () => setLoading(video, false));
+
     video.addEventListener("seeked", () => {
       if (!video.paused) setLoading(video, false);
     });
@@ -728,36 +829,52 @@ footer{
       }
     }, 400);
 
-    video.addEventListener("error", () => clearInterval(stallCheck), { once:true });
+    video.addEventListener("error", () => {
+      clearInterval(stallCheck);
+    }, { once:true });
   });
 
   async function playVideo(video) {
     video.muted = true;
     video.defaultMuted = true;
     video.setAttribute("muted", "muted");
-    video.setAttribute("autoplay", "autoplay");
-    video.setAttribute("playsinline", "playsinline");
-    video.setAttribute("webkit-playsinline", "webkit-playsinline");
 
     try {
       const result = video.play();
-      if (result && typeof result.then === "function") await result;
+      if (result && typeof result.then === "function") {
+        await result;
+      }
     } catch (error) {
-      console.warn("Autoplay attempt failed; will retry when ready:", error);
+      console.warn("Autoplay attempt failed:", error);
     }
   }
 
+  async function initializeVideo(video) {
+    if (video._playbackInitialized) {
+      await playVideo(video);
+      return;
+    }
+
+    video._playbackInitialized = true;
+
+    const hasHls = await attachHls(video);
+
+    if (!hasHls && video.readyState === 0) {
+      video.load();
+    }
+
+    await playVideo(video);
+  }
+
   function startAllVideos() {
-    videos.forEach(video => {
-      if (video.readyState === 0) video.load();
-      playVideo(video);
-    });
+    videos.forEach(video => initializeVideo(video));
   }
 
   videos.forEach(video => {
     video.addEventListener("loadeddata", () => {
       if (video.paused) playVideo(video);
     });
+
     video.addEventListener("canplay", () => {
       if (video.paused) playVideo(video);
     });
@@ -778,10 +895,18 @@ footer{
       const video = button.closest(".video-frame").querySelector("video");
       video.muted = !video.muted;
 
-      button.setAttribute("aria-label", video.muted ? "Unmute video" : "Mute video");
+      button.setAttribute(
+        "aria-label",
+        video.muted ? "Unmute video" : "Mute video"
+      );
+
       button.setAttribute("aria-pressed", String(!video.muted));
-      button.querySelector(".sound-wave").style.display = video.muted ? "none" : "block";
-      button.querySelector(".sound-mute").style.display = video.muted ? "block" : "none";
+
+      button.querySelector(".sound-wave").style.display =
+        video.muted ? "none" : "block";
+
+      button.querySelector(".sound-mute").style.display =
+        video.muted ? "block" : "none";
     });
   });
 
