@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Fariz Muhammed — Video editor, filmmaker and sound designer based in Kannur, Kerala.">
-<title>Fariz Muhammed — Video Editor &amp; Filmmaker</title>
+<meta name="description" content="fariz muhammed — Video editor, filmmaker and sound designer based in Kannur, Kerala.">
+<title>fariz muhammed — Video Editor &amp; Filmmaker</title>
 
 <style>
 :root{
@@ -25,7 +25,7 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--fg);
-  font-family:Arial,Helvetica,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",sans-serif;
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
 }
@@ -50,7 +50,7 @@ main{
   text-transform:uppercase;
 }
 
-.mark{font-weight:700;letter-spacing:.16em}
+.mark{font-weight:500;letter-spacing:.16em}
 
 .topbar nav{display:flex;gap:24px}
 .topbar nav a{text-decoration:none;color:var(--muted)}
@@ -74,10 +74,11 @@ main{
 }
 
 h1{
+  font-style:italic;
   font-size:clamp(3.5rem,9vw,7.6rem);
   line-height:.9;
   letter-spacing:-.075em;
-  font-weight:700;
+  font-weight:400;
   margin:0;
 }
 
@@ -117,7 +118,7 @@ h2{
   letter-spacing:.13em;
   text-transform:uppercase;
   margin:0;
-  font-weight:600;
+  font-weight:500;
 }
 
 .section-note{
@@ -405,6 +406,7 @@ footer{
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .video-frame.is-loading::after{animation:none}
 }
 </style>
 </head>
@@ -415,7 +417,7 @@ footer{
   <!-- NAVIGATION -->
 
   <header class="topbar">
-    <div class="mark">FM</div>
+    <div class="mark">fm</div>
 
     <nav aria-label="Main navigation">
       <a href="#work">Work</a>
@@ -427,13 +429,13 @@ footer{
   <!-- HERO -->
 
   <section class="hero">
-    <p class="eyebrow">Video editor / Filmmaking / Sound design</p>
+    <p class="eyebrow">Video editing / Videography / Camera work</p>
 
-    <h1>Fariz<br><span>Muhammed.</span></h1>
+    <h1>fariz<br><span>muhammed.</span></h1>
 
     <div class="hero-bottom">
       <p class="intro">
-        Video editing, filmmaking and sound design for reels, brands and film projects.
+        Video editing, videography and camera knowledge for reels, brands and film projects.
       </p>
 
       <div class="location">Kannur, Kerala, India</div>
@@ -455,7 +457,7 @@ footer{
 
       <div class="video reel">
         <div class="video-frame is-loading">
-          <video autoplay muted loop playsinline preload="none">
+          <video muted loop playsinline preload="none">
             <source data-src="showcase_edits/video1.mp4" type="video/mp4">
           </video>
         </div>
@@ -465,7 +467,7 @@ footer{
 
       <div class="video reel">
         <div class="video-frame is-loading">
-          <video autoplay muted loop playsinline preload="none">
+          <video muted loop playsinline preload="none">
             <source data-src="showcase_edits/video2.mp4" type="video/mp4">
           </video>
         </div>
@@ -475,7 +477,7 @@ footer{
 
       <div class="video reel">
         <div class="video-frame is-loading">
-          <video autoplay muted loop playsinline preload="none">
+          <video muted loop playsinline preload="none">
             <source data-src="showcase_edits/video3.mp4" type="video/mp4">
           </video>
         </div>
@@ -485,7 +487,7 @@ footer{
 
       <div class="video reel">
         <div class="video-frame is-loading">
-          <video autoplay muted loop playsinline preload="none">
+          <video muted loop playsinline preload="none">
             <source data-src="showcase_edits/video4.mp4" type="video/mp4">
           </video>
         </div>
@@ -508,7 +510,7 @@ footer{
 
         <div class="video-frame is-loading">
 
-          <video autoplay muted loop playsinline preload="none">
+          <video muted loop playsinline preload="none">
             <source data-src="showcase_edits/film1.mp4" type="video/mp4">
           </video>
 
@@ -568,34 +570,30 @@ footer{
 
       <div>
         <p class="copy">
-          I edit promotional videos and social content for businesses, including AutoConcept Kannur.
-        </p>
-
-        <p class="copy">
-          I also work with filmmaking and sound design to bring each project together.
+          Video editor and videographer with skills in camera operation, visual storytelling and post-production.
         </p>
       </div>
 
       <div class="details">
 
         <div class="detail">
-          <h3>Editing</h3>
-          <p>Editing, pacing, colour and finishing.</p>
+          <h3>Video editing</h3>
+          <p>Editing, pacing and colour grading.</p>
         </div>
 
         <div class="detail">
-          <h3>Filmmaking</h3>
-          <p>Composition, framing and shot selection.</p>
+          <h3>Videography</h3>
+          <p>Camera operation and shot composition.</p>
         </div>
 
         <div class="detail">
-          <h3>Sound design</h3>
-          <p>Sound effects, ambience and audio layering.</p>
+          <h3>Camera knowledge</h3>
+          <p>Settings, lenses and lighting.</p>
         </div>
 
         <div class="detail">
-          <h3>Content</h3>
-          <p>Reels, ads and promotional videos.</p>
+          <h3>Sound</h3>
+          <p>Sound design and audio editing.</p>
         </div>
 
       </div>
@@ -609,7 +607,7 @@ footer{
 
     </div>
 
-    <div class="software" aria-label="Editing software">
+    <div class="software" aria-label="Editing and post-production tools">
       <span>Adobe Premiere Pro</span>
       <span>DaVinci Resolve</span>
       <span>CapCut PC</span>
@@ -642,8 +640,8 @@ footer{
   <!-- FOOTER -->
 
   <footer>
-    <span>© <span id="year"></span> Fariz Muhammed</span>
-    <span>Video editor · Filmmaker · Sound designer</span>
+    <span>© <span id="year"></span> fariz muhammed</span>
+    <span>Video editor · Videographer · Filmmaker</span>
   </footer>
 
 </main>
@@ -652,139 +650,132 @@ footer{
 
 <script>
 (() => {
-
   const videos = [...document.querySelectorAll(".video video")];
 
-  // SOUND CONTROLS: FILM SECTION ONLY
-
+  // Sound controls are available only in the film section.
   document.querySelectorAll(".film .sound-toggle").forEach((button) => {
-
     button.addEventListener("click", () => {
-
       const video = button.closest(".video-frame").querySelector("video");
-
       video.muted = !video.muted;
 
       button.setAttribute(
         "aria-label",
         video.muted ? "Unmute video" : "Mute video"
       );
-
-      button.setAttribute(
-        "aria-pressed",
-        String(!video.muted)
-      );
-
+      button.setAttribute("aria-pressed", String(!video.muted));
       button.querySelector(".sound-wave").style.display =
         video.muted ? "none" : "block";
-
       button.querySelector(".sound-mute").style.display =
         video.muted ? "block" : "none";
-
     });
-
   });
 
+  function setLoading(video, isLoading) {
+    const frame = video.closest(".video-frame");
+    if (frame) frame.classList.toggle("is-loading", isLoading);
+  }
 
-  // LOAD VIDEO
+  // Show the spinner during initial loading and whenever playback buffers.
+  videos.forEach((video) => {
+    video.addEventListener("loadstart", () => setLoading(video, true));
+    video.addEventListener("waiting", () => setLoading(video, true));
+    video.addEventListener("stalled", () => setLoading(video, true));
+    video.addEventListener("seeking", () => setLoading(video, true));
+
+    video.addEventListener("canplay", () => setLoading(video, false));
+    video.addEventListener("playing", () => setLoading(video, false));
+    video.addEventListener("seeked", () => setLoading(video, false));
+    video.addEventListener("error", () => setLoading(video, false));
+  });
 
   function loadVideo(video) {
-
-    if (video.dataset.loaded) return;
+    if (video.dataset.loaded === "true") return;
 
     const source = video.querySelector("source[data-src]");
-
     if (!source) return;
 
     source.src = source.dataset.src;
-
     source.removeAttribute("data-src");
-
     video.dataset.loaded = "true";
-
-    video.preload = "auto";
-
     video.load();
-
   }
 
+  // Respect data-saving settings and weak mobile connections.
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const slowConnection = !!(
+    (connection && (
+      connection.saveData ||
+      ["slow-2g", "2g", "3g"].includes(connection.effectiveType)
+    )) ||
+    (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
+  );
+  const reducedMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const autoPlaybackAllowed = !slowConnection && !reducedMotion;
 
-  // REMOVE LOADING ANIMATION WHEN READY
+  async function playVideo(video) {
+    // Only one video can play at a time, saving memory, battery and CPU.
+    videos.forEach((otherVideo) => {
+      if (otherVideo !== video) otherVideo.pause();
+    });
 
+    loadVideo(video);
+
+    try {
+      await video.play();
+    } catch (error) {
+      setLoading(video, false);
+    }
+  }
+
+  // On slow/data-saving connections, wait for the visitor to tap a video.
+  // This prevents the portfolio from downloading several large MP4 files.
   videos.forEach((video) => {
-
-    const frame = video.closest(".video-frame");
-
-    const finishLoading = () => {
-      frame.classList.remove("is-loading");
-    };
-
-    video.addEventListener("loadeddata", finishLoading, {
-      once:true
-    });
-
-    video.addEventListener("canplay", finishLoading, {
-      once:true
-    });
-
-    video.addEventListener("error", finishLoading, {
-      once:true
-    });
-
+    video.addEventListener("click", () => playVideo(video));
   });
 
-
-  // LAZY LOADING AND PLAYBACK OPTIMIZATION
-
-  if ("IntersectionObserver" in window) {
-
-    const observer = new IntersectionObserver((entries) => {
-
+  if ("IntersectionObserver" in window && autoPlaybackAllowed) {
+    // Load only videos approaching the viewport, not the whole page at once.
+    const preloadObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
-
-        const video = entry.target;
-
         if (entry.isIntersecting) {
-
-          loadVideo(video);
-
-          video.play().catch(() => {});
-
-        } else {
-
-          video.pause();
-
+          loadVideo(entry.target);
+          observer.unobserve(entry.target);
         }
-
       });
-
     }, {
-      rootMargin:"650px 0px",
-      threshold:0.05
+      rootMargin: "220px 0px",
+      threshold: 0
+    });
+
+    // Play only when a meaningful part of the video is visible.
+    const playbackObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target;
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+          playVideo(video);
+        } else {
+          video.pause();
+        }
+      });
+    }, {
+      rootMargin: "0px",
+      threshold: [0, 0.35]
     });
 
     videos.forEach((video) => {
-      observer.observe(video);
+      preloadObserver.observe(video);
+      playbackObserver.observe(video);
     });
-
-  } else {
-
-    videos.forEach((video) => {
-
-      loadVideo(video);
-
-      video.play().catch(() => {});
-
-    });
-
   }
 
+  // Stop decoding video when the visitor switches tabs or minimizes the page.
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) videos.forEach((video) => video.pause());
+  });
 
-  // AUTOMATIC COPYRIGHT YEAR
-
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
-
+  document.getElementById("year").textContent = new Date().getFullYear();
 })();
 </script>
 
