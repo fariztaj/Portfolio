@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="fariz muhammed — Video editor, filmmaker and sound designer based in Kannur, Kerala.">
-<title>fariz muhammed — Video Editor &amp; Filmmaker</title>
+<title>fariz muhammed — Video Editor & Filmmaker</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,8 +13,8 @@
 <style>
 :root {
   color-scheme: dark;
-  --fg: #fff;
-  --muted: #fff;
+  --white: #fff;
+  --black: #000;
 }
 
 * {
@@ -23,18 +23,16 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
-  background: #000;
+  background: var(--black);
 }
 
 body {
   margin: 0;
-  background: #000;
-  color: #fff;
+  background: var(--black);
+  color: var(--white);
   font-family: "DM Sans", sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  letter-spacing: -0.012em;
 }
 
 a {
@@ -43,19 +41,13 @@ a {
 }
 
 a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 4px;
+  text-decoration: none;
 }
 
 main {
   max-width: 1120px;
   margin: auto;
-  padding: 34px 28px 60px;
+  padding: 16px 28px 22px;
 }
 
 .topbar,
@@ -69,30 +61,32 @@ footer {
 }
 
 .topbar {
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
+  font-size: .68rem;
+  letter-spacing: .16em;
   text-transform: uppercase;
-  color: #fff;
 }
 
 .topbar nav {
   gap: 26px;
 }
 
-.topbar nav a,
-.links a {
-  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+.topbar nav a {
+  transition: opacity .2s ease;
+}
+
+.topbar nav a:hover {
+  opacity: .7;
 }
 
 .hero {
-  padding: 118px 0 76px;
+  padding: 34px 0 20px;
 }
 
 .eyebrow {
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  color: var(--white);
+  font-size: .7rem;
+  letter-spacing: .16em;
   text-transform: uppercase;
-  color: #fff;
 }
 
 h1,
@@ -100,70 +94,68 @@ h1,
   font-family: "Space Grotesk", sans-serif;
   font-style: italic;
   font-weight: 600;
-  letter-spacing: -0.075em;
+  color: var(--white);
 }
 
 h1 {
   font-size: clamp(4rem, 13vw, 8.8rem);
-  line-height: 0.88;
-  margin: 28px 0 34px;
-  color: #fff;
+  line-height: .88;
+  letter-spacing: -.075em;
+  margin: 10px 0 16px;
 }
 
 .name-line {
   display: block;
   width: max-content;
-  padding-right: 0.1em;
 }
 
 .name-line:last-child {
-  color: #fff;
+  color: var(--white);
 }
 
 .copy {
   max-width: 570px;
-  line-height: 1.8;
-  color: #fff;
   margin: 0;
+  color: var(--white);
+  line-height: 1.8;
 }
 
-.muted,
-.video p,
-.detail p {
-  color: #fff;
+.muted {
+  color: var(--white);
+  font-size: .74rem;
 }
 
 .section-head {
-  margin: 76px 0 25px;
+  margin: 26px 0 12px;
   align-items: center;
 }
 
 .section-head h2,
 .software-heading {
   font-family: "Space Grotesk", sans-serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.15em;
+  font-size: .78rem;
+  letter-spacing: .15em;
   font-weight: 600;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--white);
   margin: 0;
 }
 
 .section-head > span {
-  font-size: 0.7rem;
+  font-size: .7rem;
   white-space: nowrap;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 25px 18px;
+  gap: 14px 12px;
 }
 
 .films {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 30px;
+  gap: 16px;
 }
 
 .frame {
@@ -172,10 +164,6 @@ h1 {
   border: 0;
   border-radius: 6px;
   overflow: hidden;
-}
-
-.frame::before {
-  display: none !important;
 }
 
 video {
@@ -210,13 +198,10 @@ video {
   background: #000;
   color: #fff;
   font-family: "DM Sans", sans-serif;
-  font-size: 0.65rem;
+  font-size: .65rem;
   font-weight: 600;
-  letter-spacing: 0.025em;
-  line-height: 1;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.18s ease, color 0.18s ease;
+  transition: background .18s ease, color .18s ease;
 }
 
 .sound:hover {
@@ -227,61 +212,51 @@ video {
 .live .sound {
   background: #fff;
   color: #000;
-  border-color: #fff;
-}
-
-.progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: #fff;
-  transform-origin: left;
-  transform: scaleX(0);
 }
 
 .video p {
-  font-size: 0.72rem;
-  letter-spacing: 0.025em;
-  margin: 11px 7px 0;
+  color: #fff;
+  font-size: .72rem;
+  letter-spacing: .025em;
+  margin: 5px 2px 0;
 }
 
 .two {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 38px 64px;
+  gap: 16px 28px;
 }
 
 .detail h3 {
   font-family: "Space Grotesk", sans-serif;
-  font-size: 0.88rem;
+  font-size: .88rem;
   font-weight: 600;
   color: #fff;
-  margin: 0;
+  margin: 0 0 2px;
 }
 
 .detail p {
-  font-size: 0.82rem;
+  color: #fff;
+  font-size: .82rem;
   line-height: 1.7;
   margin: 0;
 }
 
 .software-section {
-  margin-top: 52px;
-  padding-top: 24px;
+  margin-top: 18px;
+  padding: 0;
 }
 
 .software-heading {
-  margin-bottom: 14px;
+  margin: 0 0 8px;
 }
 
 .software {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px 26px;
-  margin-top: 14px;
   align-items: center;
+  gap: 10px 20px;
+  margin-top: 0;
   color: #fff;
 }
 
@@ -289,8 +264,7 @@ video {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: "DM Sans", sans-serif;
-  font-size: 0.78rem;
+  font-size: .78rem;
   color: #fff;
 }
 
@@ -300,26 +274,25 @@ video {
   flex: 0 0 18px;
   display: block;
   filter: brightness(0) invert(1);
-  opacity: 1;
 }
 
 .contact {
-  margin-top: 110px;
-  padding-top: 34px;
+  margin-top: 34px;
+  padding: 0;
 }
 
 .contact h2 {
   font-size: clamp(2.5rem, 6vw, 4.8rem);
-  line-height: 0.98;
-  letter-spacing: -0.07em;
+  line-height: .98;
+  letter-spacing: -.07em;
   font-weight: 500;
-  color: #fff;
+  margin: 8px 0 0;
 }
 
 .links {
   display: flex;
   gap: 12px;
-  margin-top: 26px;
+  margin-top: 12px;
 }
 
 .links a {
@@ -328,25 +301,25 @@ video {
   padding: 8px 15px;
   border: 1px solid #fff;
   border-radius: 3px;
-  font-size: 0.75rem;
+  font-size: .75rem;
   font-weight: 600;
+  transition: background .18s ease, color .18s ease;
 }
 
 .links a:hover {
   background: #fff;
   color: #000;
-  text-decoration: none;
 }
 
 footer {
-  margin-top: 76px;
-  padding-top: 18px;
+  margin-top: 24px;
+  padding: 0;
   color: #fff;
-  font-size: 0.66rem;
-  letter-spacing: 0.025em;
+  font-size: .66rem;
+  letter-spacing: .025em;
 }
 
-/* Buffer indicator */
+/* Video buffering indicator */
 .frame.is-buffering::after {
   content: "";
   position: absolute;
@@ -358,23 +331,13 @@ footer {
   border: 2px solid #fff;
   border-top-color: transparent;
   border-radius: 50%;
-  animation: video-buffer-spin 0.75s linear infinite;
+  animation: spin .75s linear infinite;
   pointer-events: none;
 }
 
-@keyframes video-buffer-spin {
+@keyframes spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .frame.is-buffering::after {
-    animation: none;
   }
 }
 
@@ -388,42 +351,79 @@ footer {
   }
 
   .hero {
-    padding: 90px 0 58px;
+    padding: 30px 0 18px;
   }
 
-  .section-head {
-    margin-top: 62px;
+  #about {
+    margin-top: 24px;
+  }
+
+  .contact {
+    margin-top: 30px;
   }
 }
 
 @media (max-width: 520px) {
   main {
-    padding: 21px 16px 42px;
+    padding: 14px 14px 20px;
   }
 
   .hero {
-    padding: 76px 0 44px;
+    padding: 26px 0 16px;
   }
 
   h1 {
     font-size: clamp(3.8rem, 17vw, 6rem);
+    margin: 8px 0 14px;
   }
 
   .topbar nav {
     gap: 14px;
   }
 
-  .section-head > span {
-    font-size: 0.62rem;
+  .section-head {
+    margin: 22px 0 10px;
+  }
+
+  .grid {
+    gap: 12px 10px;
   }
 
   .films {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 14px;
+  }
+
+  #about {
+    margin-top: 22px;
+  }
+
+  .two {
+    gap: 14px;
+  }
+
+  .software-section {
+    margin-top: 16px;
   }
 
   .contact {
-    margin-top: 82px;
+    margin-top: 28px;
+  }
+
+  footer {
+    margin-top: 20px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .frame.is-buffering::after {
+    animation: none;
   }
 }
 </style>
@@ -550,7 +550,7 @@ footer {
 
   <section id="contact" class="contact">
 
-    <p class="eyebrow">For projects &amp; collaborations</p>
+    <p class="eyebrow">For projects & collaborations</p>
 
     <h2>let’s make<br>something worth watching.</h2>
 
@@ -571,12 +571,7 @@ footer {
 <script>
 (() => {
 
-  let firstVideo = true;
-
-  const add = (box, file, title, text) => {
-
-    const eager = firstVideo;
-    firstVideo = false;
+  const add = (box, file, title, isFirst = false) => {
 
     document.getElementById(box).insertAdjacentHTML(
       "beforeend",
@@ -589,41 +584,49 @@ footer {
             loop
             playsinline
             preload="none"
-            ${eager ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'}
-            aria-label="${text}">
+            ${isFirst ? 'fetchpriority="high"' : ''}
+            aria-label="${title}">
           </video>
 
           <button
             class="sound"
             type="button"
-            aria-label="Sound for ${text}"
+            aria-label="Sound for ${title}"
             aria-pressed="false">
             Sound off
           </button>
 
-          <div class="progress"></div>
-
         </div>
 
-        <p>${text}</p>
+        <p>${title}</p>
       </div>`
     );
   };
 
-  add("reels", "video1", "Project 01", "MotoShow Edit");
-  add("reels", "video2", "Project 02", "Bridal Reel");
-  add("reels", "video3", "Project 03", "Automotive Reel");
-  add("reels", "video4", "Project 04", "Montage Reel");
-  add("films", "film1", "Film 01", "Film-based work");
+  add("reels", "video1", "MotoShow Edit", true);
+  add("reels", "video2", "Bridal Reel");
+  add("reels", "video3", "Automotive Reel");
+  add("reels", "video4", "Montage Reel");
+  add("films", "film1", "Film-based work");
 
-  // Remove sound buttons from the reel section.
-  document.querySelectorAll("#reels .sound").forEach(b => b.remove());
+  // Reels remain muted without sound buttons.
+  document.querySelectorAll("#reels .sound").forEach(button => {
+    button.remove();
+  });
 
   const frames = [...document.querySelectorAll(".frame")];
+  const first = frames[0]?.querySelector("video");
 
   function loadVideo(video, priority = "metadata") {
 
-    if (video.dataset.loaded === "true") return;
+    if (!video) return;
+
+    if (video.dataset.loaded === "true") {
+      if (priority === "auto") {
+        video.preload = "auto";
+      }
+      return;
+    }
 
     video.preload = priority;
     video.src = video.dataset.src;
@@ -633,67 +636,70 @@ footer {
 
   function setSound(frame, on) {
 
-    const v = frame.querySelector("video");
-    const b = frame.querySelector(".sound");
+    const video = frame.querySelector("video");
+    const button = frame.querySelector(".sound");
 
-    v.muted = !on;
+    video.muted = !on;
     frame.classList.toggle("live", on);
 
-    if (b) {
-      b.textContent = on ? "Sound on" : "Sound off";
-      b.setAttribute("aria-pressed", String(on));
+    if (button) {
+      button.textContent = on ? "Sound on" : "Sound off";
+      button.setAttribute("aria-pressed", String(on));
     }
 
     if (on) {
-      loadVideo(v, "auto");
-      v.play().catch(() => {});
+      loadVideo(video, "auto");
+      video.play().catch(() => {});
     }
   }
 
-  // Load and play the first portfolio clip immediately.
-  const first = frames[0]?.querySelector("video");
-
+  // Load the first video immediately.
   if (first) {
     loadVideo(first, "auto");
     first.play().catch(() => {});
   }
 
-  // Preload nearby videos without downloading everything at once.
+  // Load metadata for nearby videos before they enter the screen.
   const loader = new IntersectionObserver(entries => {
 
     entries.forEach(entry => {
 
       if (entry.isIntersecting) {
-        loadVideo(entry.target.querySelector("video"), "auto");
+        loadVideo(entry.target.querySelector("video"), "metadata");
       }
 
     });
 
   }, {
-    rootMargin: "800px 0px",
+    rootMargin: "350px 0px",
     threshold: 0
   });
 
-  // Play only videos that are visible.
+  // Prioritise videos currently visible on screen.
   const player = new IntersectionObserver(entries => {
 
     entries.forEach(entry => {
 
       const frame = entry.target;
-      const v = frame.querySelector("video");
+      const video = frame.querySelector("video");
 
       if (entry.isIntersecting) {
 
-        loadVideo(v, "auto");
+        frame.dataset.visible = "true";
 
-        if (v.readyState >= 2) {
-          v.play().catch(() => {});
+        loadVideo(video, "auto");
+        video.preload = "auto";
+
+        if (video.readyState >= 2) {
+
+          video.play().catch(() => {});
+
         } else {
 
-          v.addEventListener("canplay", () => {
+          video.addEventListener("canplay", () => {
 
             if (frame.dataset.visible === "true") {
-              v.play().catch(() => {});
+              video.play().catch(() => {});
             }
 
           }, {
@@ -702,16 +708,14 @@ footer {
 
         }
 
-        frame.dataset.visible = "true";
-
       } else {
 
         frame.dataset.visible = "false";
         frame.classList.remove("is-buffering");
 
-        v.pause();
+        video.pause();
 
-        if (v !== first) {
+        if (video !== first) {
           setSound(frame, false);
         }
 
@@ -720,22 +724,21 @@ footer {
     });
 
   }, {
-    threshold: 0.35
+    threshold: 0.2
   });
 
   frames.forEach(frame => {
 
-    const v = frame.querySelector("video");
+    const video = frame.querySelector("video");
 
-    v.muted = true;
+    video.muted = true;
 
-    // Show the loading animation only when playback actually stalls.
     const showBuffering = () => {
 
       if (
         frame.dataset.visible === "true" &&
-        !v.paused &&
-        !v.ended
+        !video.paused &&
+        !video.ended
       ) {
         frame.classList.add("is-buffering");
       }
@@ -746,29 +749,20 @@ footer {
       frame.classList.remove("is-buffering");
     };
 
-    v.addEventListener("waiting", showBuffering);
-    v.addEventListener("stalled", showBuffering);
-    v.addEventListener("playing", hideBuffering);
-    v.addEventListener("canplay", hideBuffering);
-    v.addEventListener("pause", hideBuffering);
-    v.addEventListener("ended", hideBuffering);
+    video.addEventListener("waiting", showBuffering);
+    video.addEventListener("stalled", showBuffering);
+    video.addEventListener("playing", hideBuffering);
+    video.addEventListener("canplay", hideBuffering);
+    video.addEventListener("pause", hideBuffering);
+    video.addEventListener("ended", hideBuffering);
 
     const button = frame.querySelector(".sound");
 
     if (button) {
-      button.onclick = () => setSound(frame, v.muted);
+      button.addEventListener("click", () => {
+        setSound(frame, video.muted);
+      });
     }
-
-    v.addEventListener("timeupdate", () => {
-
-      const progress = frame.querySelector(".progress");
-
-      if (progress) {
-        progress.style.transform =
-          `scaleX(${v.duration ? v.currentTime / v.duration : 0})`;
-      }
-
-    });
 
     loader.observe(frame);
     player.observe(frame);
